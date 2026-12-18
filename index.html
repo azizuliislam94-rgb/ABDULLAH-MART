@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f45">
+<meta name="description" content="ABDULLAH MART — সবকিছু এক জায়গায়">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ABDULLAH MART</title>
+<style>
+:root{--g:#087f45;--g2:#075c36;--o:#ff922e;--bg:#f4f7f4;--ink:#17231d;--muted:#6b776f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#fff;position:sticky;top:0;z-index:4;box-shadow:0 2px 12px #0001}
+.wrap{max-width:1100px;margin:auto;padding:14px 18px}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;color:var(--g);white-space:nowrap}.logo span{color:var(--o)}
+.search{display:flex;flex:1;min-width:190px}.search input{min-width:0;flex:1;padding:12px;border:1px solid #dce5de;border-radius:9px 0 0 9px;font-size:15px}.search button,.btn{border:0;background:var(--g);color:white;padding:12px 15px;border-radius:0 9px 9px 0;font-weight:bold}
+button{cursor:pointer}.plain{background:white;border:1px solid #dce5de;border-radius:9px;padding:10px 12px}
+nav{background:var(--g);color:#fff}nav .wrap{display:flex;gap:20px;overflow:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+main{max-width:1100px;margin:22px auto;padding:0 18px}
+.hero{background:linear-gradient(115deg,var(--g2),#0b9a58);border-radius:18px;color:white;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 10px}.hero p{line-height:1.7;max-width:600px}.hero .btn{background:var(--o);border-radius:9px}
+.hero .emoji{font-size:82px}
+h2{font-size:22px;margin:28px 0 14px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cat{background:white;border-radius:12px;padding:15px 8px;text-align:center;font-weight:bold;border:1px solid #edf1ed}.cat b{display:block;font-size:27px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:white;border-radius:13px;overflow:hidden;border:1px solid #edf1ed}.pic{height:120px;background:#e9f3ec;display:grid;place-items:center;font-size:52px}.details{padding:13px}.details h3{font-size:15px;margin:0 0 7px}.price{font-weight:800;color:var(--g);margin-bottom:10px}.details button{width:100%;background:var(--o);border:0;border-radius:8px;padding:10px;font-weight:bold}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}.panel{background:#fff;border:1px solid #edf1ed;border-radius:14px;padding:20px}.panel p{color:var(--muted);line-height:1.6}.panel button{background:var(--g);color:white;border:0;border-radius:8px;padding:11px 14px}
+.note{background:#fff7e9;border:1px solid #ffe0b3;padding:13px 15px;border-radius:10px;color:#75460c;line-height:1.5;font-size:14px}
+footer{text-align:center;background:#123c2a;color:#fff;padding:23px;margin-top:35px;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:16px}.dialog{background:#fff;border-radius:15px;padding:20px;width:min(440px,100%);max-height:90vh;overflow:auto}.dialog input,.dialog textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #d6dfd8;border-radius:8px;font:inherit}.dialog label{font-size:14px;font-weight:bold}.dialog .submit{background:var(--g);color:white;border:0;border-radius:8px;padding:11px 15px}.close{float:right;border:0;background:#eee;border-radius:7px;padding:7px}
+#cartList{padding-left:18px;line-height:1.8}
+@media(max-width:700px){.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.boxes{grid-template-columns:1fr}.hero{padding:23px}.hero .emoji{font-size:55px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="logo">ABDULLAH <span>MART</span></div>
+  <div class="search"><input id="q" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন"><button onclick="searchItems()">খুঁজুন</button></div>
+  <button class="plain" onclick="openCart()">🛒 কার্ট <span id="count">0</span></button>
+ </div>
+ <nav><div class="wrap"><span>হোম</span><span>ক্যাটাগরি</span><span>জনপ্রিয় পণ্য</span><span onclick="openSeller()" style="cursor:pointer">বিক্রেতা হোন</span></div></nav>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>কেনাকাটা হোক সহজ!</h1><p>ইলেকট্রনিক্স, ফ্যাশন, হোম ও কিচেন, AC–HVAC পার্টসসহ আপনার প্রয়োজনীয় সবকিছু এক জায়গায়।</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">কেনাকাটা শুরু করুন</button></div>
+  <div class="emoji">🛍️</div>
+ </section>
+ <h2>জনপ্রিয় ক্যাটাগরি</h2>
+ <section class="cats">
+  <div class="cat"><b>📱</b>মোবাইল ও গ্যাজেট</div><div class="cat"><b>👕</b>ফ্যাশন</div><div class="cat"><b>🏠</b>হোম ও কিচেন</div><div class="cat"><b>❄️</b>AC ও HVAC</div><div class="cat"><b>🧸</b>বেবি ও কিডস</div>
+  <div class="cat"><b>💄</b>বিউটি</div><div class="cat"><b>🛒</b>গ্রোসারি</div><div class="cat"><b>💻</b>কম্পিউটার</div><div class="cat"><b>🔧</b>টুলস ও পার্টস</div><div class="cat"><b>🚗</b>অটোমোটিভ</div>
+ </section>
+ <h2 id="products">নমুনা পণ্য</h2>
+ <section class="grid" id="grid">
+  <article class="card" data-name="wireless earbuds"><div class="pic">🎧</div><div class="details"><h3>Wireless Earbuds</h3><div class="price">৳ ১,২৫০</div><button onclick="add('Wireless Earbuds',1250)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="smart watch"><div class="pic">⌚</div><div class="details"><h3>Smart Watch</h3><div class="price">৳ ১,৮৫০</div><button onclick="add('Smart Watch',1850)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="hvac temperature sensor"><div class="pic">🌡️</div><div class="details"><h3>HVAC Temperature Sensor</h3><div class="price">৳ ৬৫০</div><button onclick="add('HVAC Temperature Sensor',650)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="backpack"><div class="pic">🎒</div><div class="details"><h3>Casual Backpack</h3><div class="price">৳ ৯৯০</div><button onclick="add('Casual Backpack',990)">কার্টে যোগ করুন</button></div></article>
+ </section>
+ <section class="boxes">
+  <div class="panel"><h3>🏪 নিজের দোকান খুলুন</h3><p>ABDULLAH MART-এ বিক্রেতা হওয়ার আগ্রহ জানাতে আপনার তথ্য জমা দিন।</p><button onclick="openSeller()">Seller Registration</button></div>
+  <div class="panel"><h3>📲 মোবাইলে ব্যবহার করুন</h3><p>Android-এ Chrome বা iPhone-এ Safari থেকে Share / মেনু খুলে “Add to Home Screen” নির্বাচন করুন।</p><button onclick="installHelp()">ইনস্টল করার নিয়ম</button></div>
+ </section>
+ <div class="note"><b>প্রাথমিক ফ্রি সংস্করণ:</b> এখানে নমুনা পণ্য ও কার্ট কাজ করে। বাস্তব অর্ডার, বিক্রেতার অ্যাকাউন্ট, অনলাইন পেমেন্ট ও Admin database চালু করতে পরের ধাপে নিরাপদ সার্ভার/ডেটাবেজ সংযোগ করতে হবে।</div>
+</main>
+<footer>© 2026 ABDULLAH MART · Everything You Need, All in One Place.</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">বন্ধ ✕</button><div id="modalBody"></div></div></div>
+<script>
+let cart=[];
+function add(name,price){cart.push({name,price});document.getElementById('count').textContent=cart.length;alert('কার্টে যোগ হয়েছে: '+name)}
+function openCart(){let total=cart.reduce((s,x)=>s+x.price,0);let body='<h2>আপনার কার্ট</h2>';body+=cart.length?'<ul id="cartList">'+cart.map(x=>'<li>'+x.name+' — ৳ '+x.price.toLocaleString('en-IN')+'</li>').join('')+'</ul><b>মোট: ৳ '+total.toLocaleString('en-IN')+'</b><p>অর্ডার চালু করতে পরবর্তী ধাপে ব্যবসার WhatsApp নম্বর ও অর্ডার ব্যবস্থা যুক্ত করব.</p>':'<p>আপনার কার্ট এখন খালি।</p>';showModal(body)}
+function searchItems(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=(c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q))?'':'none')}
+function showModal(s){document.getElementById('modalBody').innerHTML=s;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function openSeller(){showModal('<h2>বিক্রেতা হওয়ার আবেদন</h2><p>এটি প্রাথমিক নমুনা ফর্ম। তথ্য এখনো অনলাইনে সংরক্ষিত হয় না।</p><label>দোকানের নাম</label><input placeholder="আপনার দোকানের নাম"><label>আপনার নাম</label><input placeholder="পূর্ণ নাম"><label>মোবাইল নম্বর</label><input placeholder="01XXXXXXXXX" inputmode="tel"><label>কী পণ্য বিক্রি করবেন?</label><textarea rows="3" placeholder="পণ্যের ধরন লিখুন"></textarea><button class="submit" onclick="alert(\\'এই ডেমো ফর্ম এখনো সার্ভারে জমা হয় না। পরের ধাপে যুক্ত করব।\\')">আবেদন জমা দিন</button>')}
+function installHelp(){showModal('<h2>মোবাইলে যোগ করার নিয়ম</h2><p><b>Android:</b> Chrome-এ ওয়েবসাইট খুলুন → ⋮ মেনু → Install app / Add to Home screen.</p><p><b>iPhone:</b> Safari-তে ওয়েবসাইট খুলুন → Share → Add to Home Screen.</p><p>এটি PWA হিসেবে প্রকাশিত হলে ইনস্টল অপশন পাওয়া যাবে।</p>')}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

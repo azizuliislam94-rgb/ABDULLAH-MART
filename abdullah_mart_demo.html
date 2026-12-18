@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDULLAH MART | সবকিছু এক জায়গায়</title>
+<style>
+:root{--green:#087f45;--orange:#ff8b24;--ink:#17231d;--muted:#66736b;--bg:#f5f8f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #00000010}
+.top{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:var(--orange)}
+.search{flex:1;min-width:200px;display:flex}.search input{width:100%;padding:12px;border:1px solid #dce5de;border-radius:9px 0 0 9px;font-size:15px}.search button,.btn{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:0 9px 9px 0;cursor:pointer;font-weight:700}
+.actions{display:flex;gap:9px}.actions button{border:1px solid #dce5de;background:white;padding:10px 13px;border-radius:9px;cursor:pointer}
+nav{background:var(--green);color:white;padding:11px 20px}nav div{max-width:1180px;margin:auto;display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+main{max-width:1180px;margin:24px auto;padding:0 20px}
+.hero{background:linear-gradient(115deg,#075c36,#0b9857);color:white;border-radius:18px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px}.hero p{font-size:17px;line-height:1.6;max-width:560px}.hero .btn{background:var(--orange);border-radius:9px;margin-top:8px}
+.hero-art{font-size:100px;filter:drop-shadow(0 8px 12px #003d25)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}.section-head h2{margin:0;font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:white;padding:18px 10px;border-radius:13px;text-align:center;box-shadow:0 2px 10px #00000008;font-weight:700}.cat b{display:block;font-size:30px;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 12px #00000009}.pic{height:130px;background:#e9f3ec;display:grid;place-items:center;font-size:55px}.info{padding:14px}.info h3{font-size:16px;margin:0 0 8px}.price{color:var(--green);font-weight:800;margin-bottom:10px}.info button{width:100%;border:0;border-radius:8px;background:var(--orange);padding:10px;font-weight:700;cursor:pointer}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:30px 0}.panel{background:white;border-radius:14px;padding:22px}.panel h3{margin-top:0}.panel p{color:var(--muted);line-height:1.5}.panel button{background:var(--green);color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
+footer{background:#123c2a;color:white;padding:25px;text-align:center;margin-top:35px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:18px}.box{background:white;border-radius:14px;padding:22px;max-width:420px;width:100%}.box h2{margin-top:0}.box input{width:100%;padding:12px;margin:7px 0;border:1px solid #d6dfd8;border-radius:8px}.box button{margin-top:8px;padding:11px 16px;border:0;border-radius:8px;background:var(--green);color:white;cursor:pointer}.close{float:right;background:#eee!important;color:#222!important}
+@media(max-width:760px){.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}.hero-art{font-size:65px}.panels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">ABDULLAH <span>MART</span></div>
+  <div class="search"><input id="search" placeholder="আপনার প্রয়োজনীয় পণ্য খুঁজুন..."><button onclick="searchProducts()">খুঁজুন</button></div>
+  <div class="actions"><button onclick="openModal('login')">লগইন</button><button onclick="showCart()">🛒 কার্ট (<span id="count">0</span>)</button></div>
+ </div>
+ <nav><div><span>হোম</span><span>সকল ক্যাটাগরি</span><span>আজকের অফার</span><span>বিক্রেতা হোন</span><span>যোগাযোগ</span></div></nav>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>কেনাকাটা হোক সহজ!</h1><p>ইলেকট্রনিক্স থেকে ফ্যাশন, ঘর-গৃহস্থালি থেকে HVAC পার্টস—আপনার প্রয়োজনীয় সবকিছু এক জায়গায়।</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">কেনাকাটা শুরু করুন</button></div>
+  <div class="hero-art">🛍️</div>
+ </section>
+ <div class="section-head"><h2>জনপ্রিয় ক্যাটাগরি</h2></div>
+ <section class="categories">
+  <div class="cat"><b>📱</b>মোবাইল ও গ্যাজেট</div><div class="cat"><b>👕</b>ফ্যাশন</div><div class="cat"><b>🏠</b>হোম ও কিচেন</div><div class="cat"><b>❄️</b>AC ও HVAC</div><div class="cat"><b>🧸</b>বেবি ও কিডস</div>
+  <div class="cat"><b>💄</b>বিউটি</div><div class="cat"><b>🛒</b>গ্রোসারি</div><div class="cat"><b>💻</b>কম্পিউটার</div><div class="cat"><b>🔧</b>টুলস ও পার্টস</div><div class="cat"><b>🚗</b>অটোমোটিভ</div>
+ </section>
+ <div class="section-head" id="products"><h2>জনপ্রিয় পণ্য</h2><span id="result" style="color:#66736b"></span></div>
+ <section class="products" id="productGrid">
+  <article class="card" data-name="wireless earbuds"><div class="pic">🎧</div><div class="info"><h3>Wireless Earbuds</h3><div class="price">৳ ১,২৫০</div><button onclick="addCart('Wireless Earbuds',1250)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="smart watch"><div class="pic">⌚</div><div class="info"><h3>Smart Watch</h3><div class="price">৳ ১,৮৫০</div><button onclick="addCart('Smart Watch',1850)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="hvac temperature sensor"><div class="pic">🌡️</div><div class="info"><h3>HVAC Temperature Sensor</h3><div class="price">৳ ৬৫০</div><button onclick="addCart('HVAC Temperature Sensor',650)">কার্টে যোগ করুন</button></div></article>
+  <article class="card" data-name="backpack"><div class="pic">🎒</div><div class="info"><h3>Casual Backpack</h3><div class="price">৳ ৯৯০</div><button onclick="addCart('Casual Backpack',990)">কার্টে যোগ করুন</button></div></article>
+ </section>
+ <section class="panels">
+  <div class="panel"><h3>🏪 আপনার অনলাইন দোকান খুলুন</h3><p>ABDULLAH MART-এ বিক্রেতা হিসেবে নিবন্ধন করে নিজের পণ্য ক্রেতাদের কাছে পৌঁছে দিন।</p><button onclick="openModal('seller')">বিক্রেতা নিবন্ধন</button></div>
+  <div class="panel"><h3>📦 অর্ডার ও ডেলিভারি</h3><p>কার্টে পণ্য যোগ করে অর্ডার দিন। এই ডেমোতে অর্ডার ও পেমেন্ট এখনো চালু করা হয়নি।</p><button onclick="showCart()">কার্ট দেখুন</button></div>
+ </section>
+</main>
+<footer>© 2026 ABDULLAH MART · Everything You Need, All in One Place.</footer>
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">বন্ধ করুন ✕</button><div id="modalContent"></div></div></div>
+<script>
+let cart=[];
+function addCart(name,price){cart.push({name,price});document.getElementById('count').textContent=cart.length;alert(name+' কার্টে যোগ হয়েছে।')}
+function showCart(){let total=cart.reduce((s,x)=>s+x.price,0);alert(cart.length?cart.map(x=>x.name+' — ৳ '+x.price).join('\\n')+'\\nমোট: ৳ '+total:'আপনার কার্ট খালি।')}
+function searchProducts(){let q=document.getElementById('search').value.toLowerCase();let cards=[...document.querySelectorAll('.card')];let n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('result').textContent=n+'টি পণ্য পাওয়া গেছে'}
+function openModal(type){let content=type==='seller'?'<h2>বিক্রেতা নিবন্ধন</h2><p>আপনার দোকানের তথ্য দিন</p><input placeholder="দোকানের নাম"><input placeholder="আপনার নাম"><input placeholder="মোবাইল নম্বর"><input placeholder="ইমেইল"><button onclick="alert(\\'ডেমো: নিবন্ধন জমা হয়নি। লাইভ সাইটে সার্ভার প্রয়োজন।\\')">নিবন্ধন করুন</button>':'<h2>অ্যাকাউন্ট লগইন</h2><input placeholder="মোবাইল নম্বর বা ইমেইল"><input placeholder="পাসওয়ার্ড" type="password"><button onclick="alert(\\'ডেমো লগইন—এখনো সংযুক্ত নয়।\\')">লগইন</button>';document.getElementById('modalContent').innerHTML=content;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+</script>
+</body></html>
